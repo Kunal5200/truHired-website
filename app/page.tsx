@@ -1,69 +1,94 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import React, { useState } from "react";
+import Header from "../components/Header";
+import Hero from "../components/Hero";
+import ToolsSection from "../components/ToolsSection";
+import WhatWeDoSection from "../components/WhatWeDoSection";
+import HowItWorksSection from "../components/HowItWorksSection";
+import PricingSection from "../components/PricingSection";
+import FAQSection from "../components/FAQSection";
+import SubfooterCTA from "../components/SubfooterCTA";
+import Footer from "../components/Footer";
+import AuthModal from "../components/AuthModal";
+import ContactModal from "../components/ContactModal";
+import EmployerWaitlistModal from "../components/EmployerWaitlistModal";
+import MotionController from "../components/MotionController";
 
 export default function Home() {
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register">("register");
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [waitlistModalOpen, setWaitlistModalOpen] = useState(false);
+
+  const handleOpenAuth = (mode: "login" | "register") => {
+    setAuthMode(mode);
+    setAuthModalOpen(true);
+  };
+
+  const handleExploreTools = () => {
+    const toolsElement = document.getElementById("tools");
+    if (toolsElement) {
+      toolsElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <MotionController />
+
+      <Header
+        onOpenAuth={handleOpenAuth}
+        onOpenContact={() => setContactModalOpen(true)}
+        onOpenWaitlist={() => setWaitlistModalOpen(true)}
+      />
+
+      <main id="main-content">
+        <Hero
+          onOpenAuth={handleOpenAuth}
+          onExploreTools={handleExploreTools}
         />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        <ToolsSection onOpenAuth={handleOpenAuth} />
+
+        <WhatWeDoSection
+          onOpenWaitlist={() => setWaitlistModalOpen(true)}
+          onOpenAuth={handleOpenAuth}
+        />
+
+        <HowItWorksSection onOpenAuth={handleOpenAuth} />
+
+        <PricingSection onOpenAuth={handleOpenAuth} />
+
+        <FAQSection />
+
+        <SubfooterCTA
+          onOpenAuth={handleOpenAuth}
+          onOpenWaitlist={() => setWaitlistModalOpen(true)}
+        />
       </main>
-    </div>
+
+      <Footer
+        onOpenAuth={handleOpenAuth}
+        onOpenContact={() => setContactModalOpen(true)}
+        onOpenWaitlist={() => setWaitlistModalOpen(true)}
+      />
+
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authMode}
+        onClose={() => setAuthModalOpen(false)}
+      />
+
+      <ContactModal
+        isOpen={contactModalOpen}
+        onClose={() => setContactModalOpen(false)}
+      />
+
+      <EmployerWaitlistModal
+        isOpen={waitlistModalOpen}
+        onClose={() => setWaitlistModalOpen(false)}
+      />
+    </>
   );
 }
