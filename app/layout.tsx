@@ -21,7 +21,10 @@ export const metadata: Metadata = {
   description:
     "Build stronger, ATS-ready resumes and accelerate your career with Truhired. Intelligent ATS scoring, AI resume drafting, JD tailoring, and candid feedback.",
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-dark-32x32.png", type: "image/png", sizes: "32x32" },
+    ],
     apple: "/apple-touch-icon.png",
   },
 };
