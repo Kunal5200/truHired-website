@@ -583,7 +583,7 @@ export default function Hero({ onOpenAuth, onExploreTools }: HeroProps) {
       sx={{
         width: "100%",
         bgcolor: "#FFFFFF",
-        pt: { xs: 7, sm: 9, md: 10 },
+        pt: { xs: 14, sm: 16, md: 18 },
         pb: 0,
         position: "relative",
         overflow: "hidden",

@@ -177,6 +177,24 @@ export default function Footer({
             <Stack spacing={1.25}>
               <Button
                 component={Link}
+                href="/tech"
+                color="inherit"
+                sx={{
+                  justifyContent: "flex-start",
+                  p: 0,
+                  minWidth: "auto",
+                  fontFamily: "var(--font-body)",
+                  fontSize: "0.86rem",
+                  fontWeight: 500,
+                  textTransform: "none",
+                  color: "#32145F",
+                  "&:hover": { bgcolor: "transparent", color: "#8054F6" },
+                }}
+              >
+                Tech Studio
+              </Button>
+              <Button
+                component={Link}
                 href="/about"
                 color="inherit"
                 sx={{

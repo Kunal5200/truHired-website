@@ -195,11 +195,13 @@ export default function Header({
 
   return (
     <AppBar
-      position="sticky"
+      position="fixed"
       color="transparent"
       elevation={0}
       sx={{
         top: { xs: 10, sm: 16 },
+        left: 0,
+        right: 0,
         bgcolor: "transparent",
         backgroundImage: "none",
         boxShadow: "none",

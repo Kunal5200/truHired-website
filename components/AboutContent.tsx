@@ -525,7 +525,7 @@ export default function AboutContent() {
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              pt: { xs: 7, sm: 9, md: 11 },
+              pt: { xs: 14, sm: 16, md: 18 },
               pb: { xs: 7, md: 6 },
               overflow: "hidden",
             }}
