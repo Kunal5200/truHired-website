@@ -37,7 +37,7 @@ const DELIVERY_STEPS: DeliveryStep[] = [
 ];
 
 function WorkflowStepIcon({ id, active }: { id: string; active: boolean }) {
-  const stroke = active ? "#8054F6" : "#32145F";
+  const stroke = active ? "#8054F6" : "var(--text-primary)";
   if (id === "research") {
     return (
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -97,7 +97,7 @@ export default function TechWorkflowSection() {
       ref={deliverySectionRef}
       component="section"
       sx={{
-        bgcolor: "#F7F5FF",
+        bgcolor: "var(--bg-subtle)",
         py: { xs: 9, sm: 11, md: 13 },
         position: "relative",
       }}
@@ -124,7 +124,7 @@ export default function TechWorkflowSection() {
             }}
           >
             <svg width="24" height="14" viewBox="0 0 24 14" fill="none" aria-hidden="true">
-              <circle cx="7" cy="7" r="6" fill="#32145F" />
+              <circle cx="7" cy="7" r="6" fill="var(--text-primary)" />
               <circle cx="15" cy="7" r="5.25" stroke="#8054F6" strokeWidth="1.5" />
             </svg>
             <Typography
@@ -134,7 +134,7 @@ export default function TechWorkflowSection() {
                 fontWeight: 700,
                 letterSpacing: "0.14em",
                 textTransform: "uppercase",
-                color: "#5B4B7A",
+                color: "var(--text-secondary)",
               }}
             >
               WORKFLOW
@@ -149,7 +149,7 @@ export default function TechWorkflowSection() {
               fontSize: { xs: "2.25rem", sm: "2.95rem", md: "3.45rem" },
               letterSpacing: "-0.03em",
               lineHeight: 1.1,
-              color: "#32145F",
+              color: "var(--text-primary)",
             }}
           >
             How We Deliver
@@ -189,12 +189,12 @@ export default function TechWorkflowSection() {
                       width: 72,
                       height: 72,
                       borderRadius: "50%",
-                      bgcolor: "#FFFFFF",
+                      bgcolor: "var(--step-circle-bg)",
                       border: isHovered
                         ? "1.5px solid #8054F6"
-                        : "1.5px solid rgba(50, 20, 95, 0.55)",
+                        : "1.5px solid var(--step-circle-border)",
                       boxShadow: isHovered
-                        ? "0 10px 26px rgba(128, 84, 246, 0.18)"
+                        ? "0 10px 26px rgba(128, 84, 246, 0.22)"
                         : "none",
                       display: "flex",
                       alignItems: "center",
@@ -221,7 +221,7 @@ export default function TechWorkflowSection() {
                       sx={{
                         height: "1.5px",
                         width: deliveryVisible ? "100%" : "0%",
-                        bgcolor: isHovered ? "#8054F6" : "rgba(50, 20, 95, 0.65)",
+                        bgcolor: isHovered ? "#8054F6" : "var(--step-line)",
                         transition: `width 0.75s cubic-bezier(0.22, 1, 0.36, 1) ${0.22 + idx * 0.16}s, background-color 0.25s ease`,
                       }}
                     />
@@ -238,7 +238,7 @@ export default function TechWorkflowSection() {
                       <svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden="true">
                         <path
                           d="M2 2L8 7L2 12"
-                          stroke={isHovered ? "#8054F6" : "#32145F"}
+                          stroke={isHovered ? "#8054F6" : "var(--text-primary)"}
                           strokeWidth="1.75"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -254,7 +254,7 @@ export default function TechWorkflowSection() {
                       fontWeight: 700,
                       lineHeight: 1,
                       letterSpacing: "-0.02em",
-                      color: isHovered ? "#36D9E8" : "rgba(50, 20, 95, 0.16)",
+                      color: isHovered ? "#36D9E8" : "var(--step-number)",
                       transition: "color 0.25s ease",
                       flexShrink: 0,
                     }}
@@ -270,7 +270,7 @@ export default function TechWorkflowSection() {
                     fontWeight: 700,
                     fontSize: { xs: "1.3rem", md: "1.5rem" },
                     letterSpacing: "-0.02em",
-                    color: isHovered ? "#8054F6" : "#32145F",
+                    color: isHovered ? "#8054F6" : "var(--text-primary)",
                     mb: 1.5,
                     transition: "color 0.25s ease",
                   }}
@@ -283,7 +283,7 @@ export default function TechWorkflowSection() {
                     fontFamily: "var(--font-body)",
                     fontSize: "0.92rem",
                     lineHeight: 1.65,
-                    color: "#5B4B7A",
+                    color: "var(--text-secondary)",
                     maxWidth: 320,
                   }}
                 >

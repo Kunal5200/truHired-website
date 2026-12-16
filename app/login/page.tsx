@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import BrandLogo from "../../components/BrandLogo";
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -39,14 +39,14 @@ export default function LoginPage() {
     <Box
       sx={{
         minHeight: "100vh",
-        bgcolor: "#ffffff",
+        bgcolor: "var(--bg-main)",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
         p: { xs: 2, sm: 4 },
         position: "relative",
-        backgroundImage: "radial-gradient(#E2DAF7 1.2px, transparent 1.2px)",
+        backgroundImage: "radial-gradient(var(--pattern-dot) 1.2px, transparent 1.2px)",
         backgroundSize: "24px 24px",
       }}
     >
@@ -67,8 +67,8 @@ export default function LoginPage() {
           sx={{
             fontWeight: 700,
             fontSize: "0.8125rem",
-            color: "#32145F",
-            bgcolor: "rgba(255,255,255,0.9)",
+            color: "var(--text-primary)",
+            bgcolor: "var(--glass-bg)",
             border: "1px solid",
             borderColor: "divider",
             borderRadius: 2,
@@ -88,8 +88,8 @@ export default function LoginPage() {
           sx={{
             borderRadius: 4,
             overflow: "hidden",
-            boxShadow: "0 20px 60px rgba(0,0,0,0.08)",
-            bgcolor: "#ffffff",
+            boxShadow: "var(--glass-shadow)",
+            bgcolor: "var(--bg-card)",
             border: "1.5px solid",
             borderColor: "divider",
           }}
@@ -112,26 +112,20 @@ export default function LoginPage() {
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "space-between",
-                backgroundImage: "radial-gradient(#C7B8F5 1px, transparent 1px)",
+                backgroundImage: "radial-gradient(var(--pattern-dot-strong) 1px, transparent 1px)",
                 backgroundSize: "18px 18px",
               }}
             >
               <Box sx={{ alignSelf: "flex-start", width: "100%", mb: 2 }}>
-                <Image
-                  src="/truhired-logo-black.png"
-                  alt="Truhired"
-                  width={120}
-                  height={38}
-                  style={{ width: "auto", height: "26px", objectFit: "contain" }}
-                />
+                <BrandLogo alt="Truhired" height={26} />
               </Box>
 
               <Box sx={{ my: 1 }}>
                 <Mascot mode={mode} isPasswordFocused={isPasswordFocused} />
               </Box>
 
-              <Box sx={{ width: "100%", bgcolor: "#ffffff", p: 2, borderRadius: 2.5, border: "1px solid", borderColor: "divider" }}>
-                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: "uppercase", color: "#32145F", display: "block", mb: 1, fontSize: "0.68rem" }}>
+              <Box sx={{ width: "100%", bgcolor: "var(--bg-card)", p: 2, borderRadius: 2.5, border: "1px solid", borderColor: "divider" }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: "uppercase", color: "var(--text-primary)", display: "block", mb: 1, fontSize: "0.68rem" }}>
                   Candidate First Guarantee:
                 </Typography>
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 0.8 }}>
@@ -153,7 +147,7 @@ export default function LoginPage() {
 
             <Box sx={{ p: { xs: 3, sm: 5 }, display: "flex", flexDirection: "column", justifyContent: "center" }}>
               <Box sx={{ mb: 2.5 }}>
-                <Typography variant="h4" sx={{ fontWeight: 800, color: "#32145F", mb: 0.5, letterSpacing: "-0.03em" }}>
+                <Typography variant="h4" sx={{ fontWeight: 800, color: "var(--text-primary)", mb: 0.5, letterSpacing: "-0.03em" }}>
                   {mode === "register" ? "Create your account" : "Welcome back"}
                 </Typography>
                 <Typography variant="body2" sx={{ color: "text.secondary", fontSize: "0.88rem", lineHeight: 1.5 }}>
@@ -177,7 +171,7 @@ export default function LoginPage() {
                   borderRadius: 2,
                   minHeight: 40,
                   "& .MuiTabs-indicator": {
-                    bgcolor: "#ffffff",
+                    bgcolor: "var(--bg-card)",
                     height: "100%",
                     borderRadius: 1.5,
                     boxShadow: "0 1px 4px rgba(0,0,0,0.08)",
@@ -192,8 +186,8 @@ export default function LoginPage() {
                     zIndex: 1,
                     fontWeight: 700,
                     fontSize: "0.8125rem",
-                    color: mode === "login" ? "#32145F" : "text.secondary",
-                    "&.Mui-selected": { color: "#32145F" },
+                    color: mode === "login" ? "var(--text-primary)" : "text.secondary",
+                    "&.Mui-selected": { color: "var(--text-primary)" },
                   }}
                 />
                 <Tab
@@ -204,8 +198,8 @@ export default function LoginPage() {
                     zIndex: 1,
                     fontWeight: 700,
                     fontSize: "0.8125rem",
-                    color: mode === "register" ? "#32145F" : "text.secondary",
-                    "&.Mui-selected": { color: "#32145F" },
+                    color: mode === "register" ? "var(--text-primary)" : "text.secondary",
+                    "&.Mui-selected": { color: "var(--text-primary)" },
                   }}
                 />
               </Tabs>
@@ -270,14 +264,14 @@ export default function LoginPage() {
                     }
                     sx={{
                       py: 1.2,
-                      color: "#32145F",
+                      color: "var(--text-primary)",
                       borderColor: "divider",
                       fontWeight: 700,
                       fontSize: "0.85rem",
                       textTransform: "none",
                       "&:hover": {
                         borderColor: "#8054F6",
-                        bgcolor: "#F1ECFE",
+                        bgcolor: "var(--bg-tint)",
                       },
                     }}
                   >
@@ -303,7 +297,7 @@ export default function LoginPage() {
                         onChange={(e) => setName(e.target.value)}
                         fullWidth
                         slotProps={{
-                          input: { sx: { fontSize: "0.88rem", bgcolor: "#ffffff" } },
+                          input: { sx: { fontSize: "0.88rem", bgcolor: "var(--bg-input)" } },
                         }}
                       />
                     )}
@@ -318,7 +312,7 @@ export default function LoginPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       fullWidth
                       slotProps={{
-                        input: { sx: { fontSize: "0.88rem", bgcolor: "#ffffff" } },
+                        input: { sx: { fontSize: "0.88rem", bgcolor: "var(--bg-input)" } },
                       }}
                     />
 
@@ -335,7 +329,7 @@ export default function LoginPage() {
                       fullWidth
                       slotProps={{
                         input: {
-                          sx: { fontSize: "0.88rem", bgcolor: "#ffffff" },
+                          sx: { fontSize: "0.88rem", bgcolor: "var(--bg-input)" },
                           endAdornment: (
                             <InputAdornment position="end">
                               <IconButton

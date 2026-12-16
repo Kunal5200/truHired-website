@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import BrandLogo from "../BrandLogo";
 import AppBar from "@mui/material/AppBar";
 import Container from "@mui/material/Container";
 import Box from "@mui/material/Box";
@@ -143,31 +143,19 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
             px: { xs: 1.75, sm: 2.25 },
             py: { xs: 0.75, sm: 0.85 },
             borderRadius: 9999,
-            bgcolor: "rgba(255, 255, 255, 0.84)",
+            bgcolor: "var(--glass-bg)",
             backdropFilter: "saturate(180%) blur(24px)",
             WebkitBackdropFilter: "saturate(180%) blur(24px)",
-            border: "1px solid rgba(50, 20, 95, 0.1)",
-            boxShadow: "0 10px 28px rgba(50, 20, 95, 0.08)",
+            border: "1px solid var(--glass-border)",
+            boxShadow: "var(--glass-shadow)",
             flexShrink: 0,
           }}
         >
-          <Image
-            src="/truhired-logo-black.png"
-            alt="Truhired Tech Studio"
-            width={143}
-            height={60}
-            priority
-            style={{
-              width: "auto",
-              height: "36px",
-              display: "block",
-              objectFit: "contain",
-            }}
-          />
+          <BrandLogo alt="Truhired Tech Studio" height={36} priority />
           <Box
             sx={{
               pl: 1.2,
-              borderLeft: "1.5px solid rgba(50, 20, 95, 0.18)",
+              borderLeft: "1.5px solid var(--border-divider)",
               fontFamily: "var(--font-heading)",
               fontSize: "0.78rem",
               fontWeight: 800,
@@ -200,12 +188,11 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
               gap: isDockHovered ? 0.6 : 0.35,
               p: "5px",
               borderRadius: 9999,
-              bgcolor: "rgba(50, 20, 95, 0.86)",
+              bgcolor: "var(--dock-bg)",
               backdropFilter: "saturate(180%) blur(24px)",
               WebkitBackdropFilter: "saturate(180%) blur(24px)",
-              border: "1px solid rgba(255, 255, 255, 0.16)",
-              boxShadow:
-                "inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 36px rgba(50, 20, 95, 0.22)",
+              border: "1px solid var(--dock-border)",
+              boxShadow: "var(--dock-shadow)",
               transition: "gap 0.32s cubic-bezier(0.22, 1, 0.36, 1)",
             }}
           >
@@ -280,16 +267,16 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
               pl: "6px",
               pr: 2.5,
               borderRadius: 9999,
-              bgcolor: "#FFFFFF",
-              color: "#32145F",
-              border: "1px solid rgba(50, 20, 95, 0.12)",
-              boxShadow: "0 12px 28px rgba(50, 20, 95, 0.14)",
+              bgcolor: "var(--pill-bg)",
+              color: "var(--pill-text)",
+              border: "1px solid var(--pill-border)",
+              boxShadow: "var(--pill-shadow)",
               display: "inline-flex",
               alignItems: "center",
               gap: 1.25,
               transition: "transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease",
               "&:hover": {
-                bgcolor: "#F7F5FF",
+                bgcolor: "var(--pill-hover-bg)",
                 borderColor: "#8054F6",
                 transform: "translateY(-1px)",
               },
@@ -302,7 +289,7 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
                 fontFamily: "var(--font-heading)",
                 fontSize: "0.88rem",
                 fontWeight: 700,
-                color: "#32145F",
+                color: "var(--pill-text)",
                 whiteSpace: "nowrap",
               }}
             >
@@ -327,10 +314,10 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
               pl: "5px",
               pr: 1.8,
               borderRadius: 9999,
-              bgcolor: "#FFFFFF",
-              color: "#32145F",
-              border: "1px solid rgba(50, 20, 95, 0.14)",
-              boxShadow: "0 8px 20px rgba(50, 20, 95, 0.12)",
+              bgcolor: "var(--pill-bg)",
+              color: "var(--pill-text)",
+              border: "1px solid var(--pill-border)",
+              boxShadow: "var(--pill-shadow)",
               display: "inline-flex",
               alignItems: "center",
               gap: 1,
@@ -343,7 +330,7 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
                 fontFamily: "var(--font-heading)",
                 fontSize: "0.82rem",
                 fontWeight: 700,
-                color: "#32145F",
+                color: "var(--pill-text)",
               }}
             >
               Contact
@@ -357,10 +344,10 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
               width: 44,
               height: 44,
               borderRadius: "50%",
-              bgcolor: "rgba(50, 20, 95, 0.86)",
+              bgcolor: "var(--dock-bg)",
               backdropFilter: "saturate(180%) blur(20px)",
               color: "#FFFFFF",
-              border: "1px solid rgba(255, 255, 255, 0.16)",
+              border: "1px solid var(--dock-border)",
               "&:hover": {
                 bgcolor: "#8054F6",
               },
@@ -385,23 +372,17 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
               width: "85%",
               maxWidth: 340,
               p: 3,
-              bgcolor: "rgba(255, 255, 255, 0.9)",
+              bgcolor: "var(--glass-drawer)",
               backdropFilter: "saturate(180%) blur(28px)",
               WebkitBackdropFilter: "saturate(180%) blur(28px)",
-              borderLeft: "1px solid rgba(50, 20, 95, 0.1)",
+              borderLeft: "1px solid var(--glass-border)",
             },
           },
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-          <Image
-            src="/truhired-logo-black.png"
-            alt="Truhired Tech Studio"
-            width={143}
-            height={60}
-            style={{ width: "auto", height: "34px", objectFit: "contain" }}
-          />
-          <IconButton onClick={() => setMobileDrawerOpen(false)} size="small" sx={{ color: "#32145F" }}>
+          <BrandLogo alt="Truhired Tech Studio" height={34} />
+          <IconButton onClick={() => setMobileDrawerOpen(false)} size="small" sx={{ color: "var(--text-primary)" }}>
             <CloseIcon />
           </IconButton>
         </Box>
@@ -416,7 +397,7 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
                 py: 1.15,
                 fontWeight: activeId === item.id ? 700 : 500,
                 textTransform: "none",
-                color: activeId === item.id ? "#8054F6" : "#32145F",
+                color: activeId === item.id ? "#8054F6" : "var(--text-primary)",
               }}
               onClick={() => {
                 setMobileDrawerOpen(false);
@@ -444,7 +425,7 @@ export default function TechHeader({ onScrollToSection }: TechHeaderProps) {
               bgcolor: "#8054F6",
               color: "#FFFFFF",
               boxShadow: "none",
-              "&:hover": { bgcolor: "#32145F" },
+              "&:hover": { bgcolor: "var(--btn-contained-hover)" },
             }}
           >
             Start a Project

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AppBar from "@mui/material/AppBar";
@@ -230,27 +230,15 @@ export default function Header({
             px: { xs: 1.75, sm: 2.25 },
             py: { xs: 0.75, sm: 0.85 },
             borderRadius: 9999,
-            bgcolor: "rgba(255, 255, 255, 0.84)",
+            bgcolor: "var(--glass-bg)",
             backdropFilter: "saturate(180%) blur(24px)",
             WebkitBackdropFilter: "saturate(180%) blur(24px)",
-            border: "1px solid rgba(50, 20, 95, 0.1)",
-            boxShadow: "0 10px 28px rgba(50, 20, 95, 0.08)",
+            border: "1px solid var(--glass-border)",
+            boxShadow: "var(--glass-shadow)",
             flexShrink: 0,
           }}
         >
-          <Image
-            src="/truhired-logo-black.png"
-            alt="Truhired"
-            width={143}
-            height={60}
-            priority
-            style={{
-              width: "auto",
-              height: "38px",
-              display: "block",
-              objectFit: "contain",
-            }}
-          />
+          <BrandLogo alt="Truhired" height={38} priority />
         </Box>
 
         <Box
@@ -381,16 +369,16 @@ export default function Header({
               pl: "6px",
               pr: 2.5,
               borderRadius: 9999,
-              bgcolor: "#FFFFFF",
-              color: "#32145F",
-              border: "1px solid rgba(50, 20, 95, 0.12)",
-              boxShadow: "0 12px 28px rgba(50, 20, 95, 0.14)",
+              bgcolor: "var(--pill-bg)",
+              color: "var(--pill-text)",
+              border: "1px solid var(--pill-border)",
+              boxShadow: "var(--pill-shadow)",
               display: "inline-flex",
               alignItems: "center",
               gap: 1.25,
               transition: "transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease",
               "&:hover": {
-                bgcolor: "#F7F5FF",
+                bgcolor: "var(--pill-hover-bg)",
                 borderColor: "#8054F6",
                 transform: "translateY(-1px)",
               },
@@ -403,7 +391,7 @@ export default function Header({
                 fontFamily: "var(--font-heading)",
                 fontSize: "0.88rem",
                 fontWeight: 700,
-                color: "#32145F",
+                color: "var(--pill-text)",
                 whiteSpace: "nowrap",
               }}
             >
@@ -428,10 +416,10 @@ export default function Header({
               pl: "5px",
               pr: 1.8,
               borderRadius: 9999,
-              bgcolor: "#FFFFFF",
-              color: "#32145F",
-              border: "1px solid rgba(50, 20, 95, 0.14)",
-              boxShadow: "0 8px 20px rgba(50, 20, 95, 0.12)",
+              bgcolor: "var(--pill-bg)",
+              color: "var(--pill-text)",
+              border: "1px solid var(--pill-border)",
+              boxShadow: "var(--pill-shadow)",
               display: "inline-flex",
               alignItems: "center",
               gap: 1,
@@ -444,7 +432,7 @@ export default function Header({
                 fontFamily: "var(--font-heading)",
                 fontSize: "0.82rem",
                 fontWeight: 700,
-                color: "#32145F",
+                color: "var(--pill-text)",
               }}
             >
               Start
@@ -634,23 +622,17 @@ export default function Header({
               width: "85%",
               maxWidth: 340,
               p: 3,
-              bgcolor: "rgba(255, 255, 255, 0.88)",
+              bgcolor: "var(--glass-drawer)",
               backdropFilter: "saturate(180%) blur(28px)",
               WebkitBackdropFilter: "saturate(180%) blur(28px)",
-              borderLeft: "1px solid rgba(50, 20, 95, 0.1)",
+              borderLeft: "1px solid var(--glass-border)",
             },
           },
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 3 }}>
-          <Image
-            src="/truhired-logo-black.png"
-            alt="Truhired"
-            width={143}
-            height={60}
-            style={{ width: "auto", height: "36px", objectFit: "contain" }}
-          />
-          <IconButton onClick={() => setMobileDrawerOpen(false)} size="small" sx={{ color: "#32145F" }}>
+          <BrandLogo alt="Truhired" height={36} />
+          <IconButton onClick={() => setMobileDrawerOpen(false)} size="small" sx={{ color: "var(--text-primary)" }}>
             <CloseIcon />
           </IconButton>
         </Box>
@@ -660,7 +642,7 @@ export default function Header({
             component={Link}
             href="/"
             fullWidth
-            sx={{ justifyContent: "flex-start", py: 1.1, fontWeight: 600, textTransform: "none", color: "#32145F" }}
+            sx={{ justifyContent: "flex-start", py: 1.1, fontWeight: 600, textTransform: "none", color: "var(--text-primary)" }}
             onClick={() => setMobileDrawerOpen(false)}
           >
             Home

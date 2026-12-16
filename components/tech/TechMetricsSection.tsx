@@ -77,9 +77,11 @@ export default function TechMetricsSection() {
       ref={metricsRef}
       component="section"
       sx={{
-        bgcolor: "#32145F",
+        bgcolor: "var(--metrics-bg)",
         color: "#FFFFFF",
         py: { xs: 7, sm: 9 },
+        borderTop: "1px solid var(--border-subtle)",
+        borderBottom: "1px solid var(--border-subtle)",
       }}
     >
       <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3 } }}>

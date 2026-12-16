@@ -29,6 +29,7 @@
     "postcss": "^8.5.34",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "resend": "^6.44.0",
     "tailwind-merge": "^3.7.1",
     "tailwindcss": "^4.3.5",
     "yup": "^1.7.1"

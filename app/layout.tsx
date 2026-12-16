@@ -1,7 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Nunito, Stack_Sans_Notch } from "next/font/google";
 import MuiProvider from "../components/MuiProvider";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D071B" },
+  ],
+};
 
 export const stack_sana = Stack_Sans_Notch({
   subsets: ["latin"],

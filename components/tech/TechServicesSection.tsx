@@ -107,7 +107,7 @@ export default function TechServicesSection({
       ref={servicesSectionRef}
       component="section"
       sx={{
-        bgcolor: "#FFFFFF",
+        bgcolor: "var(--bg-main)",
         py: { xs: 9, sm: 11, md: 13 },
         overflow: "visible",
       }}
@@ -145,14 +145,14 @@ export default function TechServicesSection({
               <path
                 d="M26 4L31.5 19.5L47 25L31.5 30.5L26 46L20.5 30.5L5 25L20.5 19.5L26 4Z"
                 fill="#36D9E8"
-                stroke="#32145F"
+                stroke="var(--tech-sparkle-stroke)"
                 strokeWidth="2.4"
                 strokeLinejoin="round"
               />
               <path
                 d="M52 29L54.8 36.2L62 39L54.8 41.8L52 49L49.2 41.8L42 39L49.2 36.2L52 29Z"
                 fill="#36D9E8"
-                stroke="#32145F"
+                stroke="var(--tech-sparkle-stroke)"
                 strokeWidth="2.2"
                 strokeLinejoin="round"
               />
@@ -167,7 +167,7 @@ export default function TechServicesSection({
               fontSize: { xs: "2.15rem", sm: "2.95rem", md: "3.55rem" },
               letterSpacing: "-0.03em",
               lineHeight: 1.08,
-              color: "#32145F",
+              color: "var(--text-primary)",
             }}
           >
             Services to increase
@@ -212,7 +212,7 @@ export default function TechServicesSection({
                   sx={{
                     position: "absolute",
                     inset: 0,
-                    bgcolor: "#32145F",
+                    bgcolor: "var(--row-hover-bg)",
                     borderRadius: "6px",
                     transformOrigin: "center bottom",
                     transform: isHovered ? "scaleY(1)" : "scaleY(0)",
@@ -232,7 +232,7 @@ export default function TechServicesSection({
                       left: 0,
                       height: "1px",
                       width: servicesVisible ? "100%" : "0%",
-                      bgcolor: isHovered ? "transparent" : "rgba(50, 20, 95, 0.24)",
+                      bgcolor: isHovered ? "transparent" : "var(--border-divider)",
                       transition: `width 0.85s cubic-bezier(0.22, 1, 0.36, 1) ${0.15 + index * 0.1}s, background-color 0.2s ease`,
                       zIndex: 1,
                     }}
@@ -255,7 +255,7 @@ export default function TechServicesSection({
                       fontFamily: "var(--font-heading)",
                       fontWeight: 700,
                       fontSize: { xs: "1.2rem", sm: "1.35rem" },
-                      color: isHovered ? "#FFFFFF" : "#32145F",
+                      color: isHovered ? "#FFFFFF" : "var(--text-primary)",
                       transform: isHovered ? "translateX(10px)" : "translateX(0px)",
                       transition:
                         "color 0.28s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)",
@@ -269,7 +269,7 @@ export default function TechServicesSection({
                       fontFamily: "var(--font-body)",
                       fontSize: { xs: "0.92rem", sm: "0.96rem" },
                       lineHeight: 1.6,
-                      color: isHovered ? "rgba(255, 255, 255, 0.88)" : "#5B4B7A",
+                      color: isHovered ? "rgba(255, 255, 255, 0.88)" : "var(--text-secondary)",
                       maxWidth: 480,
                       transition: "color 0.28s ease",
                     }}
@@ -287,7 +287,7 @@ export default function TechServicesSection({
                     <ArrowForwardIcon
                       sx={{
                         fontSize: 28,
-                        color: isHovered ? "#36D9E8" : "#32145F",
+                        color: isHovered ? "#36D9E8" : "var(--text-primary)",
                         transform: isHovered
                           ? "translateX(8px) scale(1.08)"
                           : "translateX(0px) scale(1)",
@@ -311,9 +311,9 @@ export default function TechServicesSection({
               aspectRatio: "1.08 / 1",
               borderRadius: "8px",
               overflow: "hidden",
-              border: "4px solid #FFFFFF",
-              bgcolor: "#FFFFFF",
-              boxShadow: "0 22px 48px rgba(50, 20, 95, 0.28)",
+              border: "4px solid var(--card-border-frame)",
+              bgcolor: "var(--bg-card)",
+              boxShadow: "0 22px 48px rgba(0, 0, 0, 0.28)",
               pointerEvents: "none",
               zIndex: 20,
               opacity: hoveredIndex !== null ? 1 : 0,

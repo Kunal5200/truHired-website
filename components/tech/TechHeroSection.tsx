@@ -51,7 +51,7 @@ export default function TechHeroSection({
         id="tech-hero"
         component="section"
         sx={{
-          bgcolor: "#F7F5FF",
+          bgcolor: "var(--bg-subtle)",
           pt: { xs: 16, sm: 20, md: 22 },
           pb: { xs: 10, sm: 13, md: 16 },
           position: "relative",
@@ -85,7 +85,7 @@ export default function TechHeroSection({
                   fontWeight: 800,
                   lineHeight: 1.05,
                   letterSpacing: "-0.035em",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                 }}
               >
                 Start your software
@@ -111,14 +111,14 @@ export default function TechHeroSection({
                   <path
                     d="M28 4L33.5 19.5L49 25L33.5 30.5L28 46L22.5 30.5L7 25L22.5 19.5L28 4Z"
                     fill="#36D9E8"
-                    stroke="#32145F"
+                    stroke="var(--tech-sparkle-stroke)"
                     strokeWidth="2.4"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M54 27L56.8 34.2L64 37L56.8 39.8L54 47L51.2 39.8L44 37L51.2 34.2L54 27Z"
                     fill="#36D9E8"
-                    stroke="#32145F"
+                    stroke="var(--tech-sparkle-stroke)"
                     strokeWidth="2.2"
                     strokeLinejoin="round"
                   />
@@ -127,15 +127,15 @@ export default function TechHeroSection({
             </Box>
 
             <Typography
-              sx={{
-                fontFamily: "var(--font-body)",
-                fontSize: { xs: "0.95rem", sm: "1.03rem" },
-                lineHeight: 1.62,
-                color: "#5B4B7A",
-                maxWidth: 740,
-                mx: "auto",
-                mb: { xs: 4.5, sm: 5.5 },
-              }}
+                sx={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: { xs: "0.95rem", sm: "1.03rem" },
+                  lineHeight: 1.62,
+                  color: "var(--text-secondary)",
+                  maxWidth: 740,
+                  mx: "auto",
+                  mb: { xs: 4.5, sm: 5.5 },
+                }}
             >
               We believe in the power of engineering craft and are passionate about helping
               growing businesses ship reliable software. As a full-cycle tech studio, we
@@ -165,7 +165,7 @@ export default function TechHeroSection({
                 <svg width="165" height="110" viewBox="0 0 165 110" fill="none">
                   <path
                     d="M16 10C10 42 18 76 42 78C58 79 62 56 46 53C31 50 28 74 52 88C78 102 115 96 142 86"
-                    stroke="#32145F"
+                    stroke="var(--tech-arrow-stroke)"
                     strokeWidth="2.1"
                     strokeLinecap="round"
                     strokeDasharray="280"
@@ -177,7 +177,7 @@ export default function TechHeroSection({
                   <path
                     d="M134 79L154 83L138 97L142 87L134 79Z"
                     fill="#36D9E8"
-                    stroke="#32145F"
+                    stroke="var(--tech-arrow-stroke)"
                     strokeWidth="2"
                     strokeLinejoin="round"
                   />
@@ -203,7 +203,7 @@ export default function TechHeroSection({
                   boxShadow: "none",
                   transition: "all 0.22s ease",
                   "&:hover": {
-                    bgcolor: "#32145F",
+                    bgcolor: "var(--btn-contained-hover)",
                     boxShadow: "none",
                     transform: "translateY(-2px)",
                   },
@@ -223,14 +223,14 @@ export default function TechHeroSection({
                   fontSize: "0.9rem",
                   fontWeight: 700,
                   textTransform: "none",
-                  bgcolor: "#FFFFFF",
-                  color: "#32145F",
-                  border: "1.5px solid #32145F",
+                  bgcolor: "var(--btn-outline-bg)",
+                  color: "var(--btn-outline-text)",
+                  border: "1.5px solid var(--btn-outline-border)",
                   transition: "all 0.22s ease",
                   "&:hover": {
                     bgcolor: "#36D9E8",
                     color: "#32145F",
-                    borderColor: "#32145F",
+                    borderColor: "#36D9E8",
                     transform: "translateY(-2px)",
                   },
                 }}
@@ -245,11 +245,11 @@ export default function TechHeroSection({
       <Box
         id="tech-stack"
         sx={{
-          bgcolor: "#32145F",
+          bgcolor: "var(--marquee-bg)",
           py: 2.25,
           overflow: "hidden",
-          borderTop: "2px solid #32145F",
-          borderBottom: "2px solid #32145F",
+          borderTop: "2px solid var(--marquee-border)",
+          borderBottom: "2px solid var(--marquee-border)",
         }}
       >
         <Box

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
@@ -36,8 +36,8 @@ export default function Footer({
       sx={{
         pt: { xs: 7, sm: 9 },
         pb: 0,
-        bgcolor: "#FFFFFF",
-        borderTop: "1px solid rgba(50, 20, 95, 0.08)",
+        bgcolor: "var(--bg-main)",
+        borderTop: "1px solid var(--border-subtle)",
         position: "relative",
         overflow: "hidden",
       }}
@@ -54,25 +54,14 @@ export default function Footer({
         >
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2.25 }}>
             <Box component={Link} href="/" sx={{ display: "inline-flex", alignItems: "center", width: "fit-content" }}>
-              <Image
-                src="/truhired-logo-black.png"
-                alt="Truhired"
-                width={143}
-                height={60}
-                style={{
-                  width: "auto",
-                  height: "46px",
-                  display: "block",
-                  objectFit: "contain",
-                }}
-              />
+              <BrandLogo alt="Truhired" height={46} />
             </Box>
 
             <Typography
               variant="body2"
               sx={{
                 fontFamily: "var(--font-body)",
-                color: "#5B4B7A",
+                color: "var(--text-secondary)",
                 fontSize: "0.88rem",
                 lineHeight: 1.6,
                 maxWidth: 270,
@@ -87,7 +76,7 @@ export default function Footer({
                 href="#hero"
                 aria-label="Truhired on X"
                 sx={{
-                  color: "rgba(50, 20, 95, 0.45)",
+                  color: "var(--text-subtle)",
                   display: "inline-flex",
                   transition: "color 0.2s ease",
                   "&:hover": { color: "#8054F6" },
@@ -102,7 +91,7 @@ export default function Footer({
                 href="#hero"
                 aria-label="Truhired on LinkedIn"
                 sx={{
-                  color: "rgba(50, 20, 95, 0.45)",
+                  color: "var(--text-subtle)",
                   display: "inline-flex",
                   transition: "color 0.2s ease",
                   "&:hover": { color: "#8054F6" },
@@ -126,7 +115,7 @@ export default function Footer({
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
                 fontSize: "0.7rem",
-                color: "rgba(50, 20, 95, 0.48)",
+                color: "var(--text-subtle)",
                 display: "block",
                 mb: 2.25,
               }}
@@ -148,7 +137,7 @@ export default function Footer({
                     fontSize: "0.86rem",
                     fontWeight: 500,
                     textTransform: "none",
-                    color: "#32145F",
+                    color: "var(--text-primary)",
                     "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                   }}
                 >
@@ -167,7 +156,7 @@ export default function Footer({
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
                 fontSize: "0.7rem",
-                color: "rgba(50, 20, 95, 0.48)",
+                color: "var(--text-subtle)",
                 display: "block",
                 mb: 2.25,
               }}
@@ -187,7 +176,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -205,7 +194,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -223,7 +212,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -241,7 +230,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -258,7 +247,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -275,7 +264,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -293,7 +282,7 @@ export default function Footer({
                 textTransform: "uppercase",
                 letterSpacing: "0.08em",
                 fontSize: "0.7rem",
-                color: "rgba(50, 20, 95, 0.48)",
+                color: "var(--text-subtle)",
                 display: "block",
                 mb: 2.25,
               }}
@@ -313,7 +302,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -331,7 +320,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -349,7 +338,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -367,7 +356,7 @@ export default function Footer({
                   fontSize: "0.86rem",
                   fontWeight: 500,
                   textTransform: "none",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   "&:hover": { bgcolor: "transparent", color: "#8054F6" },
                 }}
               >
@@ -399,7 +388,7 @@ export default function Footer({
               fontFamily: "var(--font-body)",
               fontSize: "0.82rem",
               fontWeight: 600,
-              color: "#32145F",
+              color: "var(--text-primary)",
             }}
           >
             All services are online
@@ -420,7 +409,7 @@ export default function Footer({
             variant="caption"
             sx={{
               fontFamily: "var(--font-body)",
-              color: "rgba(50, 20, 95, 0.55)",
+              color: "var(--text-muted)",
               fontSize: "0.82rem",
               display: "flex",
               alignItems: "center",
@@ -445,8 +434,8 @@ export default function Footer({
                 fontSize: "0.84rem",
                 fontWeight: 500,
                 textTransform: "none",
-                color: "rgba(50, 20, 95, 0.6)",
-                "&:hover": { bgcolor: "transparent", color: "#32145F" },
+                color: "var(--text-muted)",
+                "&:hover": { bgcolor: "transparent", color: "var(--text-primary)" },
               }}
             >
               Log in
@@ -462,7 +451,7 @@ export default function Footer({
                 fontSize: "0.86rem",
                 fontWeight: 600,
                 textTransform: "none",
-                color: "#32145F",
+                color: "var(--text-primary)",
                 "&:hover": { bgcolor: "transparent", color: "#8054F6" },
               }}
             >
@@ -485,12 +474,27 @@ export default function Footer({
           src="/images/footer-panorama.svg"
           alt=""
           aria-hidden="true"
+          className="panorama-light"
           sx={{
             width: "100%",
             height: "100%",
             objectFit: "cover",
             objectPosition: "center bottom",
             display: "block",
+          }}
+        />
+        <Box
+          component="img"
+          src="/images/footer-panorama-dark.svg"
+          alt=""
+          aria-hidden="true"
+          className="panorama-dark"
+          sx={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            objectPosition: "center bottom",
+            display: "none",
           }}
         />
       </Box>

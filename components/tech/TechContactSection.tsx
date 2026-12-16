@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
+import CircularProgress from "@mui/material/CircularProgress";
 import Container from "@mui/material/Container";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
@@ -42,6 +44,7 @@ const contactValidationSchema = Yup.object({
 export default function TechContactSection() {
   const [contactSubmitted, setContactSubmitted] = useState(false);
   const [submittedValues, setSubmittedValues] = useState<ContactFormValues | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
 
@@ -53,9 +56,30 @@ export default function TechContactSection() {
       message: "",
     },
     validationSchema: contactValidationSchema,
-    onSubmit: (values) => {
-      setSubmittedValues(values);
-      setContactSubmitted(true);
+    onSubmit: async (values, { setSubmitting }) => {
+      setSubmitError(null);
+      try {
+        const res = await fetch("/api/tech-contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(values),
+        });
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        if (!res.ok) {
+          setSubmitError(
+            data.error || "Unable to send your message right now. Please try again."
+          );
+          return;
+        }
+        setSubmittedValues(values);
+        setContactSubmitted(true);
+      } catch {
+        setSubmitError(
+          "Network error while sending your message. Please try again."
+        );
+      } finally {
+        setSubmitting(false);
+      }
     },
   });
 
@@ -87,7 +111,7 @@ export default function TechContactSection() {
       id="tech-contact"
       component="section"
       sx={{
-        bgcolor: "#FFFFFF",
+        bgcolor: "var(--bg-main)",
         py: { xs: 9, sm: 11, md: 13 },
       }}
     >
@@ -98,13 +122,13 @@ export default function TechContactSection() {
             gridTemplateColumns: { xs: "1fr", md: "0.92fr 1.08fr" },
             borderRadius: "10px",
             overflow: "hidden",
-            border: "2px solid #32145F",
+            border: "2px solid var(--contact-border)",
           }}
         >
           <Box
             sx={{
               position: "relative",
-              bgcolor: "#32145F",
+              bgcolor: "var(--contact-panel-bg)",
               color: "#FFFFFF",
               p: { xs: 3.5, sm: 5 },
               display: "flex",
@@ -307,7 +331,7 @@ export default function TechContactSection() {
           <Box
             sx={{
               position: "relative",
-              bgcolor: "#FFFFFF",
+              bgcolor: "var(--contact-form-bg)",
               p: { xs: 3.5, sm: 5 },
               display: "flex",
               flexDirection: "column",
@@ -321,7 +345,7 @@ export default function TechContactSection() {
                 left: 0,
                 right: 0,
                 height: "4px",
-                bgcolor: "#F7F5FF",
+                bgcolor: "var(--bg-subtle)",
               }}
             >
               <Box
@@ -373,7 +397,7 @@ export default function TechContactSection() {
                     fontFamily: "var(--font-heading)",
                     fontWeight: 800,
                     fontSize: "1.65rem",
-                    color: "#32145F",
+                    color: "var(--text-primary)",
                     mb: 1,
                   }}
                 >
@@ -384,7 +408,7 @@ export default function TechContactSection() {
                   sx={{
                     fontFamily: "var(--font-body)",
                     fontSize: "0.95rem",
-                    color: "#5B4B7A",
+                    color: "var(--text-secondary)",
                     maxWidth: 380,
                     mx: "auto",
                     mb: 3.5,
@@ -410,10 +434,10 @@ export default function TechContactSection() {
                     fontSize: "0.88rem",
                     fontWeight: 700,
                     textTransform: "none",
-                    bgcolor: "#FFFFFF",
-                    color: "#32145F",
-                    border: "1.5px solid #32145F",
-                    "&:hover": { bgcolor: "#36D9E8", borderColor: "#32145F" },
+                    bgcolor: "var(--btn-outline-bg)",
+                    color: "var(--btn-outline-text)",
+                    border: "1.5px solid var(--btn-outline-border)",
+                    "&:hover": { bgcolor: "#36D9E8", color: "#32145F", borderColor: "#36D9E8" },
                   }}
                 >
                   Send another message
@@ -462,8 +486,12 @@ export default function TechContactSection() {
                       sx={{
                         "& .MuiOutlinedInput-root": {
                           borderRadius: "6px",
-                          bgcolor: "#F7F5FF",
-                          "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                          bgcolor: "var(--bg-input)",
+                          color: "var(--text-primary)",
+                          "&.Mui-focused": { bgcolor: "var(--bg-input-focus)" },
+                        },
+                        "& .MuiInputLabel-root": {
+                          color: "var(--text-secondary)",
                         },
                       }}
                     />
@@ -498,8 +526,12 @@ export default function TechContactSection() {
                       sx={{
                         "& .MuiOutlinedInput-root": {
                           borderRadius: "6px",
-                          bgcolor: "#F7F5FF",
-                          "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                          bgcolor: "var(--bg-input)",
+                          color: "var(--text-primary)",
+                          "&.Mui-focused": { bgcolor: "var(--bg-input-focus)" },
+                        },
+                        "& .MuiInputLabel-root": {
+                          color: "var(--text-secondary)",
                         },
                       }}
                     />
@@ -535,8 +567,12 @@ export default function TechContactSection() {
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         borderRadius: "6px",
-                        bgcolor: "#F7F5FF",
-                        "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                        bgcolor: "var(--bg-input)",
+                        color: "var(--text-primary)",
+                        "&.Mui-focused": { bgcolor: "var(--bg-input-focus)" },
+                      },
+                      "& .MuiInputLabel-root": {
+                        color: "var(--text-secondary)",
                       },
                     }}
                   />
@@ -572,8 +608,12 @@ export default function TechContactSection() {
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         borderRadius: "6px",
-                        bgcolor: "#F7F5FF",
-                        "&.Mui-focused": { bgcolor: "#FFFFFF" },
+                        bgcolor: "var(--bg-input)",
+                        color: "var(--text-primary)",
+                        "&.Mui-focused": { bgcolor: "var(--bg-input-focus)" },
+                      },
+                      "& .MuiInputLabel-root": {
+                        color: "var(--text-secondary)",
                       },
                     }}
                   />
@@ -582,7 +622,7 @@ export default function TechContactSection() {
                       sx={{
                         fontFamily: "var(--font-body)",
                         fontSize: "0.72rem",
-                        color: formik.values.message.trim().length >= 10 ? "#8054F6" : "#5B4B7A",
+                        color: formik.values.message.trim().length >= 10 ? "#8054F6" : "var(--text-secondary)",
                         fontWeight: 600,
                       }}
                     >
@@ -591,10 +631,27 @@ export default function TechContactSection() {
                   </Box>
                 </Box>
 
+                {submitError && (
+                  <Alert
+                    severity="error"
+                    onClose={() => setSubmitError(null)}
+                    sx={{ borderRadius: "6px" }}
+                  >
+                    {submitError}
+                  </Alert>
+                )}
+
                 <Button
                   type="submit"
                   variant="contained"
-                  endIcon={<ArrowForwardIcon sx={{ fontSize: "16px !important" }} />}
+                  disabled={formik.isSubmitting}
+                  endIcon={
+                    formik.isSubmitting ? (
+                      <CircularProgress size={16} color="inherit" />
+                    ) : (
+                      <ArrowForwardIcon sx={{ fontSize: "16px !important" }} />
+                    )
+                  }
                   sx={{
                     py: 1.55,
                     borderRadius: "6px",
@@ -607,13 +664,18 @@ export default function TechContactSection() {
                     boxShadow: "none",
                     transition: "all 0.25s ease",
                     "&:hover": {
-                      bgcolor: "#32145F",
+                      bgcolor: "var(--btn-contained-hover)",
                       boxShadow: "none",
                       transform: "translateY(-2px)",
                     },
+                    "&.Mui-disabled": {
+                      bgcolor: "#8054F6",
+                      color: "#FFFFFF",
+                      opacity: 0.72,
+                    },
                   }}
                 >
-                  Send Message
+                  {formik.isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </Box>
             )}

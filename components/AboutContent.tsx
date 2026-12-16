@@ -699,7 +699,7 @@ export default function AboutContent() {
           sx={{
             position: "relative",
             height: { xs: "auto", md: "190vh" },
-            bgcolor: "#FFFFFF",
+            bgcolor: "var(--bg-main)",
           }}
         >
           <Box
@@ -750,7 +750,7 @@ export default function AboutContent() {
                   fontWeight: 500,
                   lineHeight: 1.1,
                   letterSpacing: "-0.03em",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   maxWidth: 580,
                   mx: "auto",
                   mb: 3.5,
@@ -766,9 +766,9 @@ export default function AboutContent() {
                   width: 44,
                   height: 44,
                   borderRadius: "50%",
-                  border: "1px solid rgba(50, 20, 95, 0.28)",
-                  bgcolor: "rgba(255, 255, 255, 0.9)",
-                  color: "#32145F",
+                  border: "1px solid var(--border-divider)",
+                  bgcolor: "var(--glass-bg)",
+                  color: "var(--text-primary)",
                   transition: "all 0.25s ease",
                   "&:hover": {
                     bgcolor: "#32145F",
@@ -788,7 +788,7 @@ export default function AboutContent() {
           id="who-we-are-overview"
           component="section"
           sx={{
-            bgcolor: "#FFFFFF",
+            bgcolor: "var(--bg-main)",
             py: { xs: 8, sm: 10, md: 12 },
           }}
         >
@@ -808,7 +808,7 @@ export default function AboutContent() {
                   fontWeight: 700,
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "rgba(50, 20, 95, 0.45)",
+                  color: "var(--text-subtle)",
                   pt: 0.75,
                 }}
               >
@@ -823,7 +823,7 @@ export default function AboutContent() {
                   fontWeight: 500,
                   lineHeight: 1.4,
                   letterSpacing: "-0.015em",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   maxWidth: 680,
                 }}
               >
@@ -840,7 +840,7 @@ export default function AboutContent() {
           ref={valuesSectionRef}
           component="section"
           sx={{
-            bgcolor: "#FFFFFF",
+            bgcolor: "var(--bg-main)",
             py: { xs: 8, sm: 10, md: 12 },
           }}
         >
@@ -853,7 +853,7 @@ export default function AboutContent() {
                 fontWeight: 500,
                 letterSpacing: "-0.03em",
                 lineHeight: 1.08,
-                color: "#32145F",
+                color: "var(--text-primary)",
                 textAlign: "center",
                 mb: { xs: 6, md: 8 },
               }}
@@ -973,7 +973,7 @@ export default function AboutContent() {
           </Container>
         </Box>
 
-        <Box component="section" sx={{ py: { xs: 4, md: 6 }, bgcolor: "#FFFFFF", px: { xs: 1.5, sm: 3 } }}>
+        <Box component="section" sx={{ py: { xs: 4, md: 6 }, bgcolor: "var(--bg-main)", px: { xs: 1.5, sm: 3 } }}>
           <Container maxWidth="xl" disableGutters>
             <Box
               ref={cultureSectionRef}
@@ -1185,7 +1185,7 @@ export default function AboutContent() {
         <Box
           component="section"
           sx={{
-            bgcolor: "#FFFFFF",
+            bgcolor: "var(--bg-main)",
             py: { xs: 8, sm: 10, md: 12 },
           }}
         >
@@ -1204,8 +1204,8 @@ export default function AboutContent() {
                   sx={{
                     p: { xs: 3, sm: 3.5 },
                     borderRadius: "14px",
-                    bgcolor: "#FFFFFF",
-                    border: "1px solid rgba(50, 20, 95, 0.14)",
+                    bgcolor: "var(--bg-card)",
+                    border: "1px solid var(--border-subtle)",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -1219,7 +1219,7 @@ export default function AboutContent() {
                         fontSize: "1.35rem",
                         fontWeight: 600,
                         lineHeight: 1.25,
-                        color: "#32145F",
+                        color: "var(--text-primary)",
                         mb: 2,
                       }}
                     >
@@ -1234,8 +1234,8 @@ export default function AboutContent() {
                             px: 1.25,
                             py: 0.45,
                             borderRadius: "6px",
-                            bgcolor: "#F7F5FF",
-                            color: "#32145F",
+                            bgcolor: "var(--badge-bg)",
+                            color: "var(--text-primary)",
                             fontFamily: "var(--font-heading)",
                             fontSize: "0.7rem",
                             fontWeight: 700,
@@ -1393,9 +1393,9 @@ export default function AboutContent() {
         <Box
           component="section"
           sx={{
-            bgcolor: "#FFFFFF",
+            bgcolor: "var(--bg-main)",
             py: { xs: 7, md: 10 },
-            borderTop: "1px solid rgba(50, 20, 95, 0.08)",
+            borderTop: "1px solid var(--border-subtle)",
           }}
         >
           <Container maxWidth="lg" sx={{ px: { xs: 2.5, sm: 3 } }}>
@@ -1414,7 +1414,7 @@ export default function AboutContent() {
                   fontWeight: 700,
                   letterSpacing: "0.08em",
                   textTransform: "uppercase",
-                  color: "rgba(50, 20, 95, 0.48)",
+                  color: "var(--text-subtle)",
                 }}
               >
                 WHAT BUILDERS SAY
@@ -1431,8 +1431,8 @@ export default function AboutContent() {
                   sx={{
                     width: 42,
                     height: 42,
-                    bgcolor: "#F1ECFE",
-                    color: "#32145F",
+                    bgcolor: "var(--bg-tint)",
+                    color: "var(--text-primary)",
                     "&:hover": { bgcolor: "#8054F6", color: "#FFFFFF" },
                   }}
                 >
@@ -1481,7 +1481,7 @@ export default function AboutContent() {
                       fontFamily: "var(--font-heading)",
                       fontWeight: 700,
                       fontSize: "0.92rem",
-                      color: "#32145F",
+                      color: "var(--text-primary)",
                     }}
                   >
                     {activeTestimonial.name}
@@ -1490,7 +1490,7 @@ export default function AboutContent() {
                     sx={{
                       fontFamily: "var(--font-body)",
                       fontSize: "0.78rem",
-                      color: "#5B4B7A",
+                      color: "var(--text-secondary)",
                     }}
                   >
                     {activeTestimonial.role}
@@ -1505,7 +1505,7 @@ export default function AboutContent() {
                   fontSize: { xs: "1.05rem", md: "1.2rem" },
                   fontWeight: 500,
                   lineHeight: 1.5,
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   animation: "quoteSwap 0.35s ease",
                   "@keyframes quoteSwap": {
                     "0%": { opacity: 0, transform: "translateY(6px)" },
@@ -1523,7 +1523,7 @@ export default function AboutContent() {
           ref={thriveRef}
           component="section"
           sx={{
-            bgcolor: "#FFFFFF",
+            bgcolor: "var(--bg-main)",
             py: { xs: 8, sm: 10, md: 12 },
           }}
         >
@@ -1544,7 +1544,7 @@ export default function AboutContent() {
                   fontWeight: 500,
                   lineHeight: 1.1,
                   letterSpacing: "-0.03em",
-                  color: "#32145F",
+                  color: "var(--text-primary)",
                   maxWidth: 420,
                 }}
               >
@@ -1611,7 +1611,7 @@ export default function AboutContent() {
           </Container>
         </Box>
 
-        <Box component="section" sx={{ py: { xs: 4, md: 6 }, bgcolor: "#FFFFFF", px: { xs: 1.5, sm: 3 } }}>
+        <Box component="section" sx={{ py: { xs: 4, md: 6 }, bgcolor: "var(--bg-main)", px: { xs: 1.5, sm: 3 } }}>
           <Container maxWidth="xl" disableGutters>
             <Box
               sx={{
@@ -1740,7 +1740,7 @@ export default function AboutContent() {
             sx: {
               width: { xs: "100%", sm: 480, md: 560 },
               p: { xs: 3, sm: 4.5 },
-              bgcolor: "#FFFFFF",
+              bgcolor: "var(--glass-drawer)",
               backdropFilter: "blur(24px)",
             },
           },
@@ -1768,7 +1768,7 @@ export default function AboutContent() {
                   </Box>
                 ))}
               </Box>
-              <IconButton onClick={() => setSelectedRole(null)} size="small" sx={{ color: "#32145F" }}>
+              <IconButton onClick={() => setSelectedRole(null)} size="small" sx={{ color: "var(--text-primary)" }}>
                 <CloseIcon />
               </IconButton>
             </Box>
@@ -1778,7 +1778,7 @@ export default function AboutContent() {
               sx={{
                 fontFamily: "var(--font-heading)",
                 fontWeight: 700,
-                color: "#32145F",
+                color: "var(--text-primary)",
                 mb: 2,
               }}
             >
@@ -1804,7 +1804,7 @@ export default function AboutContent() {
                   fontFamily: "var(--font-body)",
                   fontSize: "0.95rem",
                   lineHeight: 1.65,
-                  color: "#5B4B7A",
+                  color: "var(--text-secondary)",
                   mb: 3,
                 }}
               >
@@ -1826,7 +1826,7 @@ export default function AboutContent() {
               </Typography>
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2, mb: 3 }}>
                 {selectedRole.responsibilities.map((r, i) => (
-                  <Typography key={i} sx={{ fontSize: "0.92rem", color: "#32145F", lineHeight: 1.5 }}>
+                  <Typography key={i} sx={{ fontSize: "0.92rem", color: "var(--text-primary)", lineHeight: 1.5 }}>
                     • {r}
                   </Typography>
                 ))}
@@ -1847,7 +1847,7 @@ export default function AboutContent() {
               </Typography>
               <Box sx={{ display: "flex", flexDirection: "column", gap: 1.2 }}>
                 {selectedRole.requirements.map((req, i) => (
-                  <Typography key={i} sx={{ fontSize: "0.92rem", color: "#32145F", lineHeight: 1.5 }}>
+                  <Typography key={i} sx={{ fontSize: "0.92rem", color: "var(--text-primary)", lineHeight: 1.5 }}>
                     • {req}
                   </Typography>
                 ))}
